@@ -71,7 +71,7 @@ When you use React Native, you usually always have a terminal opened with
 Metro Bundler running, which bundles the JavaScript files.
 
 You also need a process watching your ReScript files to compile them to
-JavaScript. The easiest way is to rely on ReScript's watch option `-w`:
+JavaScript. The easiest way is to rely on the `rescript watch` command:
 
 ```console
 npm run res:watch
@@ -92,7 +92,7 @@ Recommended `package.json` scripts (already included in the template):
   "scripts": {
     "res:clean": "rescript clean",
     "res:build": "rescript",
-    "res:watch": "rescript build -w",
+    "res:watch": "rescript watch",
     "start": "react-native start",
     "ios": "react-native run-ios",
     "android": "react-native run-android"

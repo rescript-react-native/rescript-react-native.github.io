@@ -31,3 +31,15 @@ let make = () =>
       <Text> {(pressed ? "Pressed!" : "Press Me")->React.string} </Text>}
   </Pressable>
 ```
+
+## Web
+
+With `react-native-web`, `Pressable` also accepts the
+[web props of views](/docs/view/#web-props), `type_` (`#button`, `#reset` or
+`#submit`), `delayPressIn` and `delayPressOut`:
+
+```rescript
+<Pressable role=#button type_=#submit title="Send the form">
+  {_ => <Text> {"Send"->React.string} </Text>}
+</Pressable>
+```

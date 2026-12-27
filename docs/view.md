@@ -18,3 +18,29 @@ open Style
   <Text> {"Hello"->React.string} </Text>
 </View>
 ```
+
+## Safe area insets
+
+`experimental_onSafeAreaInsetsChange` is called with the safe area insets of the
+view when they change:
+
+```rescript
+<View
+  experimental_onSafeAreaInsetsChange={({nativeEvent: {insets}}) => Console.log(insets.top)}
+/>
+```
+
+## Web props
+
+With [`react-native-web`](https://github.com/necolas/react-native-web), views, `Text`,
+`TextInput` and `Pressable` also accept:
+
+- `title`, `lang` and `dir`
+- `dataSet`, rendered as `data-*` attributes
+- `href` and `hrefAttrs`
+- `aria-*` props such as `ariaDescribedby`, `ariaCurrent` or `ariaInvalid`
+- `onWheel`, `onAuxClick`, and the mouse and keyboard handlers
+
+```rescript
+<View title="More details" lang="en" dataSet={dict{"testid": "details"}} />
+```

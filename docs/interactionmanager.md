@@ -1,19 +1,9 @@
 ---
 id: interactionmanager
 title: InteractionManager
-officialDoc: https://reactnative.dev/docs/interactionmanager
 ---
 
-Schedule work to run after animations / interactions complete.
+`InteractionManager` has been removed from React Native.
 
-```rescript
-InteractionManager.runAfterInteractions(() => {
-  // heavy work
-})
-
-let handle = InteractionManager.createInteractionHandle()
-// ...
-InteractionManager.clearInteractionHandle(handle)
-
-InteractionManager.setDeadline(100.)
-```
+Use [`Global.requestIdleCallback`](/docs/global/#globalrequestidlecallback)
+instead.

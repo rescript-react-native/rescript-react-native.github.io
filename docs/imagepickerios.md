@@ -4,7 +4,7 @@ title: ImagePickerIOS
 ---
 
 `ImagePickerIOS` was removed from React Native as part of the Lean Core effort
-and is **not** part of `rescript-react-native` 0.84.
+and is **not** part of `rescript-react-native`.
 
 Prefer:
 

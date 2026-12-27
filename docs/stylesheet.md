@@ -67,20 +67,10 @@ This is the style
 ```
 
 which is frequently used to create overlays. A common use is to add these props
-to a style using the spread operator (`...`), but as ReScript does not allow the
-operator when fields are not explicitly set, you may use the `flatten` method
-instead.
+to a style: use the [`flatten`](#flatten) method, or `Style.array` in a `style` prop.
 
 ```rescript
 absoluteFill: Style.t
-```
-
-### `absoluteFillObject`
-
-This is identical to `absoluteFill` when used with pure functions.
-
-```rescript
-absoluteFillObject: Style.t
 ```
 
 ## Example
@@ -91,6 +81,8 @@ Please also see the [example](/docs/style/#style-example) in documentation of th
 ```rescript
 open ReactNative
 open Style
+
+let windowWidth = Dimensions.get(#window).width
 
 let borderStyle = s({borderWidth: StyleSheet.hairlineWidth})
 

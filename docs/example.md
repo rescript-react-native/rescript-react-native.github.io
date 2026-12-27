@@ -34,7 +34,7 @@ export {make as default} from './src/App.res.js';
 
 Please directly grab the
 [App.res](https://github.com/rescript-react-native/template/blob/main/template/src/App.res)
-of our template, which matches the React Native default _Hello World_ for 0.84
+of our template, which matches the React Native default _Hello World_ for 0.89
 (including `NewAppScreen` and safe-area support).
 
 ### Differences with React Native JavaScript

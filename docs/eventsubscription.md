@@ -8,8 +8,6 @@ Many React Native APIs return an `EventSubscription` from `addEventListener` /
 `addListener`. Call `remove` to unsubscribe.
 
 ```rescript
-type t = {remove: unit => unit}
-
 remove: t => unit
 ```
 

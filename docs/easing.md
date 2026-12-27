@@ -17,8 +17,8 @@ Easing.poly(4.)
 Easing.sin
 Easing.circle
 Easing.exp
-Easing.elastic(1.)
-Easing.back(1.7)
+Easing.elastic() // or Easing.elastic(~bounciness=2.)
+Easing.back() // or Easing.back(~s=2.)
 Easing.bounce
 Easing.bezier(0.42, 0., 1., 1.)
 ```

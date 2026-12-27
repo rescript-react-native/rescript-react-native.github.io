@@ -34,17 +34,9 @@ addMenuItem: (title, handler) => unit
 
 ### `reload`
 
-To trigger a reload of the application.
+To trigger a reload of the application, with an optional `reason` (of type
+`string`) which may be useful for debugging.
 
 ```rescript
-reload: unit => unit
-```
-
-### `reloadWithReason`
-
-To trigger a reload of the application, with a `reason` (of type `string`) which
-may be useful for debugging.
-
-```rescript
-reloadWithReason: reason => unit
+reload: (~reason: reason=?) => unit
 ```

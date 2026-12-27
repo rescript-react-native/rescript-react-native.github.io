@@ -102,7 +102,7 @@ panHandlers: t => panHandlers
 `onMoveShouldSetResponder` callback of a `panHandlers` object
 
 ```rescript
-onMoveShouldSetResponder: panHandlers => callback(bool)
+onMoveShouldSetResponder: panHandlers => callback<bool>
 ```
 
 ### `onMoveShouldSetResponderCapture`
@@ -111,7 +111,7 @@ onMoveShouldSetResponder: panHandlers => callback(bool)
 `onMoveShouldSetResponderCapture` callback of a `panHandlers` object
 
 ```rescript
-onMoveShouldSetResponderCapture: panHandlers => callback(bool)
+onMoveShouldSetResponderCapture: panHandlers => callback<bool>
 ```
 
 ### `onStartShouldSetResponder`
@@ -120,7 +120,7 @@ onMoveShouldSetResponderCapture: panHandlers => callback(bool)
 `onStartShouldSetResponder` callback of a `panHandlers` object
 
 ```rescript
-onStartShouldSetResponder: panHandlers => callback(bool)
+onStartShouldSetResponder: panHandlers => callback<bool>
 ```
 
 ### `onStartShouldSetResponderCapture`
@@ -129,7 +129,7 @@ onStartShouldSetResponder: panHandlers => callback(bool)
 `onStartShouldSetResponderCapture` callback of a `panHandlers` object
 
 ```rescript
-onStartShouldSetResponderCapture: panHandlers => callback(bool)
+onStartShouldSetResponderCapture: panHandlers => callback<bool>
 ```
 
 ### `onResponderReject`
@@ -138,7 +138,7 @@ onStartShouldSetResponderCapture: panHandlers => callback(bool)
 callback of a `panHandlers` object
 
 ```rescript
-onResponderReject: panHandlers => callback(unit)
+onResponderReject: panHandlers => callback<unit>
 ```
 
 ### `onResponderGrant`
@@ -147,7 +147,7 @@ onResponderReject: panHandlers => callback(unit)
 of a `panHandlers` object
 
 ```rescript
-onResponderGrant: panHandlers => callback(unit)
+onResponderGrant: panHandlers => callback<unit>
 ```
 
 ### `onResponderRelease`
@@ -156,7 +156,7 @@ onResponderGrant: panHandlers => callback(unit)
 callback of a `panHandlers` object
 
 ```rescript
-onResponderRelease: panHandlers => callback(unit)
+onResponderRelease: panHandlers => callback<unit>
 ```
 
 ### `onResponderMove`
@@ -165,7 +165,7 @@ onResponderRelease: panHandlers => callback(unit)
 a `panHandlers` object
 
 ```rescript
-onResponderMove: panHandlers => callback(unit)
+onResponderMove: panHandlers => callback<unit>
 ```
 
 ### `onResponderTerminate`
@@ -174,7 +174,7 @@ onResponderMove: panHandlers => callback(unit)
 callback of a `panHandlers` object
 
 ```rescript
-onResponderTerminate: panHandlers => callback(unit)
+onResponderTerminate: panHandlers => callback<unit>
 ```
 
 ### `onResponderStart`
@@ -183,7 +183,7 @@ onResponderTerminate: panHandlers => callback(unit)
 of a `panHandlers` object
 
 ```rescript
-onResponderStart: panHandlers => callback(unit)
+onResponderStart: panHandlers => callback<unit>
 ```
 
 ### `onResponderTerminationRequest`
@@ -192,7 +192,7 @@ onResponderStart: panHandlers => callback(unit)
 `onResponderTerminationRequest` callback of a `panHandlers` object
 
 ```rescript
-onResponderTerminationRequest: panHandlers => callback(bool)
+onResponderTerminationRequest: panHandlers => callback<bool>
 ```
 
 ### `onResponderEnd`
@@ -201,7 +201,7 @@ onResponderTerminationRequest: panHandlers => callback(bool)
 `panHandlers` object
 
 ```rescript
-onResponderEnd: panHandlers => callback(unit)
+onResponderEnd: panHandlers => callback<unit>
 ```
 
 ## Example

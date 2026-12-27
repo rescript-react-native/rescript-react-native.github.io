@@ -4,19 +4,34 @@ title: ScrollView
 officialDoc: https://reactnative.dev/docs/scrollview
 ---
 
+## Props
+
+### `fadingEdgeLength`
+
+_Android only_: the same length at both edges, or a different one at each edge.
+
+```rescript
+@unboxed
+type fadingEdgeLength = Length(float) | StartEnd({start: float, end: float})
+```
+
+```rescript
+<ScrollView fadingEdgeLength={Length(20.)} />
+<ScrollView fadingEdgeLength={StartEnd({start: 0., end: 20.})} />
+```
+
 ## Methods
 
 ### `scrollTo`
 
 Scrolls to a given `x`, `y` offset, either immediately or with animation
-(`animated`). On Android you may also pass `duration`.
+(`animated`).
 
 ```rescript
 type scrollToOptions = {
-  x: float,
-  y: float,
+  x?: float,
+  y?: float,
   animated?: bool,
-  duration?: float,
 }
 
 scrollTo: (element, scrollToOptions) => unit
@@ -29,9 +44,9 @@ open ReactNative
 
 @react.component
 let make = () => {
-  let scrollViewRef = React.useRef(Nullable.null)
+  let scrollViewRef = ScrollView.useRef()
 
-  <ScrollView ref={scrollViewRef->Ref.value}>
+  <ScrollView ref=scrollViewRef>
     <TouchableOpacity
       onPress={_ =>
         switch scrollViewRef.current->Nullable.toOption {
@@ -51,7 +66,7 @@ Scrolls to the end of the `ScrollView` (bottom for vertical, right for
 horizontal). Optional animation options:
 
 ```rescript
-type scrollToEndOptions = {animated?: bool, duration?: float}
+type scrollToEndOptions = {animated?: bool}
 
 scrollToEnd: (element, ~options: scrollToEndOptions=?) => unit
 ```

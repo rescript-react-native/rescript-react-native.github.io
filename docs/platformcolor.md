@@ -49,6 +49,15 @@ See also:
 - [R.attr](https://developer.android.com/reference/android/R.attr)
 - [R.color](https://developer.android.com/reference/android/R.color)
 
+## `PlatformColor.iosWithFallback` & `PlatformColor.androidWithFallback`
+
+Take one platform color, and a raw color used when it can't be resolved:
+
+```rescript
+PlatformColor.iosWithFallback(#label, {fallback: "#000000"})
+PlatformColor.androidWithFallback(#"?android:attr/colorPrimary", {fallback: "#6200ee"})
+```
+
 ## `PlatformColor.unsafe`
 
 Depending on platform & OS version (and for Android you can have user-defined
@@ -75,14 +84,15 @@ open Style
 
 let styles = StyleSheet.create({
   "container": s({
-    color: switch Platform.os {
-    | os if os == Platform.android =>
+    color: if Platform.os === #android {
       PlatformColor.android([
         #"@android:color/primary_text_dark",
         #"?android:attr/colorPrimary",
       ])
-    | os if os == Platform.ios => PlatformColor.ios([#label])
-    | _ => "black"
+    } else if Platform.os === #ios {
+      PlatformColor.ios([#label])
+    } else {
+      "black"
     },
   }),
 })

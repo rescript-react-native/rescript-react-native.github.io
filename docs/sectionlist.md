@@ -6,11 +6,11 @@ officialDoc: https://reactnative.dev/docs/sectionlist
 
 ```rescript
 type item = {id: string, title: string}
-type section = {title: string, data: array<item>}
+type sectionData = {title: string}
 
-let sections = [
-  {title: "A", data: [{id: "1", title: "Apple"}]},
-  {title: "B", data: [{id: "2", title: "Banana"}]},
+let sections: array<VirtualizedSectionList.section<item, sectionData>> = [
+  {sectionData: {title: "A"}, data: [{id: "1", title: "Apple"}]},
+  {sectionData: {title: "B"}, data: [{id: "2", title: "Banana"}]},
 ]
 
 <SectionList
@@ -18,6 +18,11 @@ let sections = [
   keyExtractor={(item, _index) => item.id}
   renderItem={({item}) => <Text> {item.title->React.string} </Text>}
   renderSectionHeader={({section}) =>
-    <Text> {section.title->React.string} </Text>}
+    switch section.sectionData {
+    | Some({title}) => <Text> {title->React.string} </Text>
+    | None => React.null
+    }}
 />
 ```
+
+The custom data of a section goes in its `sectionData` field.

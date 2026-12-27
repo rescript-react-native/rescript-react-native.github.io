@@ -15,5 +15,5 @@ Low-level access also exists:
 
 ```rescript
 NativeModules.nativeModules // dict<'a>
-requireNativeComponent("RCTMyView", ()) // React.component<'a>
+NativeModules.requireNativeComponent("RCTMyView") // React.component<'a>
 ```

@@ -23,7 +23,7 @@ type options = {
 
 type shareResult = {
   action: action,
-  activityType: option<string>,
+  activityType: nullable<string>,
 }
 ```
 

@@ -4,6 +4,10 @@ title: AnimationFrame
 autoLinkToOfficialDoc: false
 ---
 
+> **Deprecated.** Use
+> [`Global.requestAnimationFrame` / `Global.cancelAnimationFrame`](/docs/global/#globalrequestanimationframe)
+> instead. Their callback receives the timestamp.
+
 ## `request`
 
 `AnimationFrame.request` is just the well known
@@ -13,16 +17,14 @@ autoLinkToOfficialDoc: false
 from the browser. It accepts a function as its only argument and calls that
 function before the next repaint.
 
-Note that calback doesn't receive an argument unlike the
+Note that the callback doesn't receive an argument unlike the
 `window.requestAnimationFrame` implementation.
 
 This method returns a `requestID` so you can cancel if needed. If you don't need
 it, you can just `ignore` the result.
 
 ```rescript
-AnimationFrame.request(() => {
-  // do whatever you need on next paint
-})->ignore
+AnimationFrame.request(() => Console.log("next paint"))->ignore
 ```
 
 ## `cancel`
@@ -32,12 +34,10 @@ scheduled. It's just calling
 [`cancelAnimationFrame`](https://developer.mozilla.org/en-US/docs/Web/API/window/cancelAnimationFrame).
 
 ```rescript
-let requestID = AnimationFrame.request(() => {
-  // do whatever you need on next paint
-})
+let requestID = AnimationFrame.request(() => Console.log("next paint"))
 
 // elsewhere or later
 if whatever {
-  AnimationFrame.cancel(requestID);
+  AnimationFrame.cancel(requestID)
 }
 ```
