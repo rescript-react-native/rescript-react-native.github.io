@@ -13,8 +13,8 @@ All options will basically help you to have:
 
 - [ReScript](https://rescript-lang.org/) (`rescript` ≥ 12)
 - [ReScript React](https://rescript-lang.org/docs/react/latest/introduction) (`@rescript/react` ≥ 0.15)
-- _ReScript React Native_ (`rescript-react-native` ≥ 0.84)
-- [React Native](https://reactnative.dev/) (`react-native` ≥ 0.84)
+- _ReScript React Native_ (`rescript-react-native` ≥ 0.89)
+- [React Native](https://reactnative.dev/) (`react-native` ≥ 0.89)
 
 Below we assume you are already familiar with React Native. If you are new to
 React Native, please have a quick look at the
@@ -59,7 +59,7 @@ Expo app is ready_.
 
 ## Add _ReScript React Native_ to an existing project
 
-If you already have an existing React Native **0.84+** project, it's quick to
+If you already have an existing React Native **0.89+** project, it's quick to
 add ReScript React Native.
 
 👉 **You can decide to use ReScript React Native for certain components only** as
@@ -68,7 +68,7 @@ the compilation process generates normal JavaScript.
 Go into your project root & then install the requirements:
 
 ```console
-npm install rescript@^12 @rescript/react@^0.15 rescript-react-native@^0.84
+npm install rescript@^12 @rescript/react@^0.15 rescript-react-native@^0.89
 ```
 
 Then create a file named `rescript.json` at the same level as your
@@ -102,7 +102,7 @@ You will also want scripts in `package.json`:
   "scripts": {
     "res:clean": "rescript clean",
     "res:build": "rescript",
-    "res:watch": "rescript build -w",
+    "res:watch": "rescript watch",
     "prepare": "rescript"
   }
 }
@@ -128,20 +128,23 @@ When it's done, you are ready to
 
 We decided to try something simple for you:
 
-⚛️ `rescript-react-native` `0.84.*` means it should work with `react-native`
-`^0.84.0`.
+⚛️ `rescript-react-native` `0.89.*` means it should work with `react-native`
+`^0.89.0`.
 
 We keep the patch number for bindings fixes. `react-native` patches should not
 affect our bindings. This means the last digit doesn't need to match:
 
-- `react-native@0.84.1` should work with `rescript-react-native@0.84.0`
-- `react-native@0.84.0` should work with `rescript-react-native@0.84.0`
+- `react-native@0.89.1` should work with `rescript-react-native@0.89.0`
+- `react-native@0.89.0` should work with `rescript-react-native@0.89.0`
 
 👉 In short: **`rescript-react-native` `0.x.*` means it should work with
 `react-native@^0.x.*`**.
 
-Current peer dependencies for `0.84`:
+Breaking changes of each version are listed in the
+[changelog](https://github.com/rescript-react-native/rescript-react-native/blob/main/CHANGELOG.md).
 
-- `react-native` ≥ `0.84.0`
+Current peer dependencies for `0.89`:
+
+- `react-native` ≥ `0.89.0`
 - `rescript` ≥ `12.0.0`
 - `@rescript/react` ≥ `0.15.0`

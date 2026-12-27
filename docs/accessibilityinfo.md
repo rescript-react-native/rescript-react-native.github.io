@@ -33,6 +33,7 @@ Each of these returns `promise<bool>`:
 | `isInvertColorsEnabled` | iOS |
 | `isReduceMotionEnabled` | |
 | `isReduceTransparencyEnabled` | iOS |
+| `isShowBordersEnabled` | iOS |
 | `isScreenReaderEnabled` | |
 | `isHighTextContrastEnabled` | |
 | `isDarkerSystemColorsEnabled` | |
@@ -52,8 +53,10 @@ getRecommendedTimeoutMillis: float => promise<float>
 ### `announceForAccessibility`
 
 ```rescript
+type announceForAccessibilityOptions = {queue?: bool}
+
 announceForAccessibility: string => unit
-announceForAccessibilityWithOptions: (string, {queue?: bool}) => unit
+announceForAccessibilityWithOptions: (string, announceForAccessibilityOptions) => unit
 ```
 
 ### `setAccessibilityFocus`
@@ -68,15 +71,25 @@ setAccessibilityFocus: NativeTypes.nodeHandle => unit
 
 ```rescript
 sendAccessibilityEvent: (
-  Ref.t<DOMAPI.element<'nativeElement>>,
+  DOMAPI.element<'nativeElement>,
   [#click | #focus | #viewHoverEnter | #windowStateChange],
 ) => unit
+```
+
+It takes the element itself, not its ref:
+
+```rescript
+let focus = (ref: View.ref) =>
+  switch ref.current->Nullable.toOption {
+  | Some(element) => element->AccessibilityInfo.sendAccessibilityEvent(#focus)
+  | None => ()
+  }
 ```
 
 ### `addEventListener`
 
 Add an event handler. Returns an [`EventSubscription`](/docs/eventsubscription)
-— call `.remove()` to unsubscribe.
+— call `EventSubscription.remove` to unsubscribe.
 
 ```rescript
 addEventListener: [
@@ -86,6 +99,7 @@ addEventListener: [
   | #reduceMotionChanged(bool => unit)
   | #screenReaderChanged(bool => unit)
   | #reduceTransparencyChanged(bool => unit)
+  | #showBordersChanged(bool => unit)
   | #highTextContrastChanged(bool => unit)
   | #darkerSystemColorsChanged(bool => unit)
   | #accessibilityServiceChanged(bool => unit)

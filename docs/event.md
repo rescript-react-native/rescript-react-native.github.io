@@ -1,41 +1,62 @@
 ---
 id: event
 title: Event
-officialDoc: https://github.com/facebook/react-native/blob/main/Libraries/Types/CoreEventTypes.js
+officialDoc: https://github.com/facebook/react-native/blob/main/packages/react-native/Libraries/Types/CoreEventTypes.js
 ---
 
 These are the types of objects returned in event callbacks. Concrete aliases
-(`layoutEvent`, `pressEvent`, …) are instances of `SyntheticEvent` /
-`ResponderSyntheticEvent` modules.
-
-`nullable<'a>` below is ReScript's stdlib nullable type.
+(`layoutEvent`, `pressEvent`, …) are `syntheticEvent<'payload>` /
+`responderSyntheticEvent<'payload>` records.
 
 ## Parametrised Types
 
-### `SyntheticEvent`
+### `syntheticEvent<'payload>`
 
 ```rescript
-type t = {
-  bubbles: nullable<bool>,
-  cancelable: nullable<bool>,
-  currentTarget: float,
-  defaultPrevented: nullable<bool>,
+type syntheticEvent<'payload> = {
+  bubbles: option<bool>,
+  cancelable: option<bool>,
+  currentTarget: DOMAPI.anyElement,
+  defaultPrevented: option<bool>,
   dispatchConfig: registrationName,
-  eventPhase: nullable<float>,
-  isTrusted: nullable<bool>,
+  eventPhase: option<float>,
+  isTrusted: option<bool>,
   nativeEvent: 'payload,
-  target: nullable<float>,
+  target: nullable<DOMAPI.anyElement>,
   timeStamp: float,
-  \"type": nullable<string>,
+  \"type": option<string>,
 }
 ```
 
-Helpers such as `preventDefault`, `stopPropagation`, `persist`, etc. are
-available on the event value.
+`target` and `currentTarget` are native elements.
 
-### `ResponderSyntheticEvent`
+### `responderSyntheticEvent<'payload>`
 
-Same fields as `SyntheticEvent`, plus `touchHistory`.
+Same fields as `syntheticEvent`, plus `touchHistory`.
+
+### Methods
+
+Each event module (`Event.PressEvent`, `Event.LayoutEvent`, …) has helpers such as
+`preventDefault`, `stopPropagation`, `persist`, etc.
+
+```rescript
+<Pressable onPress={event => event->Event.PressEvent.stopPropagation} />
+```
+
+### Define an event module
+
+`Event.SyntheticEvent` and `Event.ResponderSyntheticEvent` define the type and
+the methods of an event from its payload, for example to write bindings:
+
+```rescript
+module MyEvent = {
+  type payload = {value: string}
+
+  include Event.SyntheticEvent({type _payload = payload})
+}
+
+type handler = MyEvent.t => unit
+```
 
 ## Types
 
@@ -58,7 +79,18 @@ type payload = {
   contentOffset: Layout.point,
   contentSize: Layout.size,
   layoutMeasurement: Layout.size,
+  velocity: option<Layout.point>,
+  zoomScale: option<float>, // iOS
+  targetContentOffset: option<Layout.point>, // in `onScrollEndDrag`
 }
+```
+
+### `safeAreaInsetsChangeEvent`
+
+Received by the `experimental_onSafeAreaInsetsChange` prop of views.
+
+```rescript
+type payload = {insets: Layout.insets}
 ```
 
 ### `switchChangeEvent`

@@ -17,6 +17,20 @@ AppState.currentState // t
 AppState.isAvailable // bool
 ```
 
+## Hooks
+
+### `useAppState`
+
+Returns the current state, and re-renders when it changes.
+
+```rescript
+useAppState: unit => t
+```
+
+```rescript
+let isActive = AppState.useAppState() == #active
+```
+
 ## Methods
 
 ### `addEventListener`

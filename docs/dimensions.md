@@ -29,7 +29,7 @@ get: [#window | #screen] => displayMetrics
 ```
 
 ```rescript
-let {width, height} = Dimensions.get(#window)
+let {Dimensions.width: width, height} = Dimensions.get(#window)
 ```
 
 ### `addEventListener`
@@ -47,5 +47,5 @@ useWindowDimensions: unit => displayMetrics
 ```
 
 ```rescript
-let metrics = useWindowDimensions()
+let metrics = Dimensions.useWindowDimensions()
 ```

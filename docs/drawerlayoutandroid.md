@@ -4,6 +4,10 @@ title: DrawerLayoutAndroid
 officialDoc: https://reactnative.dev/docs/drawerlayoutandroid
 ---
 
+> **Deprecated.** Use
+> [`react-native-drawer-layout`](https://reactnavigation.org/docs/drawer-layout/)
+> instead.
+
 Android-only drawer layout.
 
 ```rescript

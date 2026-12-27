@@ -24,83 +24,67 @@ switch UIManager.setLayoutAnimationEnabledExperimental {
 
 ## Methods
 
-- `configureNext` is the method to specify the animation, takes an argument of
-  type `layoutAnimationConfig`.
+### `configureNext`
+
+Specifies the animation to run on the next layout change, with optional callbacks.
 
 ```rescript
-configureNext: layoutAnimationConfig => unit
+configureNext: (
+  layoutAnimationConfig,
+  ~onAnimationDidEnd: unit => unit=?,
+  ~onAnimationDidFail: unit => unit=?,
+) => unit
 ```
 
-- `configureNextWithEndCallback` is a convenience function, which allows
-  specification of a callback function (of type `unit => unit`) to be run after
-  the animation, in addition to `layoutAnimationConfig`.
+### `create`
+
+Creates a `layoutAnimationConfig` from a duration, a type and a property.
 
 ```rescript
-configureNextWithEndCallback: (layoutAnimationConfig, unit => unit) => unit
+create: (
+  ~duration: float,
+  ~\"type": animationType,
+  ~property: property,
+) => layoutAnimationConfig
 ```
 
 ## Types
 
-`layoutAnimationConfig` can be created with the `layoutAnimationConfig`
-constructor
-
 ```rescript
-layoutAnimationConfig:
-  (
-    ~duration: float,
-    ~create: animationConfig=?,
-    ~update: animationConfig=?,
-    ~delete: animationConfig=?,
-    unit
-  ) => layoutAnimationConfig
-```
+type animationType = [
+  | #spring
+  | #linear
+  | #easeInEaseOut
+  | #easeIn
+  | #easeOut
+  | #keyboard
+]
 
-or by means of the helper function `create`
+type property = [#opacity | #scaleX | #scaleY | #scaleXY]
 
-```rescript
-create:
-  (
-    ~duration: float,
-    ~_type: [
-      | #spring
-      | #linear
-      | #easeInEaseOut
-      | #easeIn
-      | #easeOut
-      | #keyboard
-    ],
-    ~property: [ | #opacity | #scaleX | #scaleY | #scaleXY]
-  ) => layoutAnimationConfig
-```
+type animationConfig = {
+  duration?: float,
+  delay?: float,
+  springDamping?: float,
+  initialVelocity?: float,
+  \"type"?: animationType,
+  property?: property,
+}
 
-`animationConfig` can in turn be created with the `animationConfig` constructor
-
-```rescript
-animationConfig:
-  (
-    ~duration: float=?,
-    ~delay: float=?,
-    ~springDamping: float=?,
-    ~initialVelocity: float=?,
-    ~_type: [
-      | #spring
-      | #linear
-      | #easeInEaseOut
-      | #easeIn
-      | #easeOut
-      | #keyboard
-    ]=?,
-    ~property: [ | #opacity | #scaleX | #scaleY | #scaleXY]=?,
-    unit
-  ) => animationConfig
+type layoutAnimationConfig = {
+  duration: float,
+  create?: animationConfig,
+  update?: animationConfig,
+  delete?: animationConfig,
+}
 ```
 
 ## Presets
 
 There are presets for `linear`, `spring` and `easeInEaseOut` transitions which
 allow a very straightforward way to setup animation. Presets may either be
-passed as ready-made `layoutAnimationConfig` to `configureNext` and
-`configureNextWithEndCallback` as below
+passed as ready-made `layoutAnimationConfig` to `configureNext`
+as below
 
 ```rescript
 LayoutAnimation.configureNext(LayoutAnimation.Presets.spring)
@@ -110,7 +94,6 @@ or equivalently as already passed to `configureNext` as
 
 ```rescript
 LayoutAnimation.spring()
-
 ```
 
 ## Example
@@ -145,7 +128,7 @@ let make = () => {
       LayoutAnimation.configureNext(
         LayoutAnimation.create(
           ~duration=500.,
-          ~_type=#spring,
+          ~\"type"=#spring,
           ~property=#opacity,
         ),
       )
@@ -158,8 +141,8 @@ let make = () => {
     <View
       style={Style.s({
         flex: 1.,
-        width: (2.0 *. windowWidth)->dp,
-        left: (state.register ? 0. : 0. -. windowWidth)->dp,
+        width: (2.0 *. windowWidth)->Style.dp,
+        left: (state.register ? 0. : 0. -. windowWidth)->Style.dp,
         flexDirection: #row,
       })}>
       <View style={styles["screen"]}> <Register /> </View>

@@ -10,7 +10,7 @@ Entry point to register and run React Native apps.
 
 ```rescript
 AppRegistry.registerComponent("MyApp", () => App.make)
-AppRegistry.runApplication("MyApp", {"initialProps": {}})
+AppRegistry.runApplication("MyApp", {"initialProps": {"name": "world"}})
 ```
 
 ## Other methods

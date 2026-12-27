@@ -22,6 +22,20 @@ preference is available).
 Appearance.getColorScheme() == Some(#dark)
 ```
 
+### `override`
+
+Accepted by `setColorScheme`. `#auto` follows the system color scheme.
+
+```rescript
+type override = [t | #auto]
+```
+
+### `preferences`
+
+```rescript
+type preferences = {colorScheme: nullable<t>}
+```
+
 ## Methods
 
 ### `getColorScheme`
@@ -43,10 +57,10 @@ useColorScheme: unit => option<t>
 
 ### `setColorScheme`
 
-Force the app color scheme.
+Force the app color scheme, or go back to the system one with `#auto`.
 
 ```rescript
-setColorScheme: t => unit
+setColorScheme: override => unit
 ```
 
 ### `addChangeListener`
@@ -55,5 +69,12 @@ Subscribe to appearance changes. Returns an
 [`EventSubscription`](/docs/eventsubscription).
 
 ```rescript
-addChangeListener: (unit => unit) => EventSubscription.t
+addChangeListener: (preferences => unit) => EventSubscription.t
+```
+
+```rescript
+React.useEffect0(() => {
+  let sub = Appearance.addChangeListener(({colorScheme}) => Console.log(colorScheme))
+  Some(() => sub->EventSubscription.remove)
+})
 ```

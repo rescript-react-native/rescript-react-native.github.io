@@ -61,10 +61,11 @@ canOpenURL: string => promise<bool>
 ### `getInitialURL`
 
 Returns a nullable string wrapped in a promise. If the app was launched to open
-a link, that link will be returned, otherwise `null`.
+a link, that link will be returned, otherwise `null`. Use
+`Nullable.toOption` to get an `option<string>`.
 
 ```rescript
-getInitialURL: unit => promise<null<string>>
+getInitialURL: unit => promise<nullable<string>>
 ```
 
 ### `openSettings`
@@ -90,14 +91,15 @@ Linking.sendIntent("android.intent.action.SEND")->ignore
 
 Linking.sendIntent(
   "android.intent.action.SEND",
-  ~extras=[{key: "key1", value: String("test"),}],
+  ~extras=[{key: "key1", value: String("test")}],
 )->ignore
 ```
 
 ### `addEventListener`
 
 To specify a handler for the specified event type. Only the `#url` event is
-supported. Returns an `EventSubscription.t` (call `.remove()` to unsubscribe).
+supported. Returns an `EventSubscription.t` (call
+`EventSubscription.remove` to unsubscribe).
 
 ```rescript
 addEventListener: (eventType, url => unit) => EventSubscription.t
@@ -131,14 +133,14 @@ let make = () => {
     }
   , {url: None})
 
-  let handler = s => Console.warn(s.url)
+  let handler = (event: Linking.url) => Console.warn(event.url)
 
   let handlePromise = async url => {
     try {
       await Linking.openURL(url)
       dispatch(SetURL(Some(url)))
     } catch {
-    | Exn.Error(err) => Console.warn(err)
+    | JsExn(err) => Console.warn(err)
     }
   }
 
@@ -147,7 +149,7 @@ let make = () => {
   // https:// resource below will not be captured here
   React.useEffect0(() => {
     let subscription = Linking.addEventListener(#url, handler)
-    Some(() => subscription.remove())
+    Some(() => subscription->EventSubscription.remove)
   })
 
   <View style=containerStyle>

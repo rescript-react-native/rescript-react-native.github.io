@@ -3,7 +3,7 @@ id: components
 title: Components
 ---
 
-React Native provides a number of built-in Core Componentsready for you to use in your app. You can find them all in the left sidebar (or menu above, if you are on a narrow screen). If you're not sure where to get started, take a look at the following categories:
+React Native provides a number of built-in Core Components ready for you to use in your app. You can find them all in the left sidebar (or menu above, if you are on a narrow screen). If you're not sure where to get started, take a look at the following categories:
 
 - [Basic Components](#basic-components)
 - [User Interface](#user-interface)
@@ -111,7 +111,7 @@ Many of the following components provide wrappers for commonly used Android clas
   <div className="component">
     <a href="./drawerlayoutandroid">
       <h3>DrawerLayoutAndroid</h3>
-      <p>Renders a <code>DrawerLayout</code> on Android.</p>
+      <p>Renders a <code>DrawerLayout</code> on Android (deprecated).</p>
     </a>
   </div>
   <div className="component">

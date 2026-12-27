@@ -81,7 +81,7 @@ As soon as `Style` module is open, you can make `size` values in various ways:
 `Layout.size` record:
 
 ```rescript
-~shadowOffset={width: 4., height: 2.}
+Style.s({shadowOffset: {width: 4., height: 2.}})
 ```
 
 ### `angle`
@@ -89,8 +89,8 @@ As soon as `Style` module is open, you can make `size` values in various ways:
 `angle` is used for transforms. It can be expressed in degrees (`deg` function)
 or in radians (`rad` function):
 
-- `20.->deg` (eg: `rotateX(~rotateX=20.->deg)`
-- `0.5.->rad` (eg: `rotateZ(~rotateZ=0.5->rad)`
+- `20.->deg` (eg: `rotateX(~rotateX=20.->deg)`)
+- `0.5->rad` (eg: `rotateZ(~rotateZ=0.5->rad)`)
 
 ## Style Functions
 
@@ -140,6 +140,7 @@ Accepts one of the following values:
 - `` #stretch ``
 - `` #"space-around" ``
 - `` #"space-between" ``
+- `` #"space-evenly" ``
 
 Controls how rows align in the cross direction, overriding the `alignContent` of
 the parent.
@@ -233,13 +234,14 @@ Accepts one of the following values:
 
 - `` #flex `` (default)
 - `` #none ``
+- `` #contents ``
 
 Sets the display type of this component. It works similarly to `display` in CSS,
-but only supports `flex` and `none`.
+but only supports `flex`, `none` and `contents`.
 
 - [Web reference](https://developer.mozilla.org/en-US/docs/Web/CSS/display)
 
-#### `_end`
+#### `end`
 
 Accepts a `size`
 
@@ -330,6 +332,18 @@ sets the height of this component.
 
 - [Web reference](https://developer.mozilla.org/en-US/docs/Web/CSS/height)
 - [Yoga reference](https://yogalayout.com/docs/width-height)
+
+#### `inset`
+
+Accepts a `size`.
+
+Setting `inset` has the same effect as setting each of `top`, `right`, `bottom` and
+`left`.
+
+The logical variants `insetBlock`, `insetBlockStart`, `insetBlockEnd`,
+`insetInline`, `insetInlineStart` and `insetInlineEnd` are also available.
+
+- [Web reference](https://developer.mozilla.org/en-US/docs/Web/CSS/inset)
 
 #### `justifyContent`
 
@@ -561,6 +575,7 @@ Accepts one of the following values:
 
 - `` #absolute ``
 - `` #relative `` (default)
+- `` #static ``
 
 `position` in React Native is similar to regular CSS, but everything is set to
 `relative` by default, so `absolute` positioning is always just relative to the
@@ -632,7 +647,8 @@ into your eyeball.
 
 [Official documentation](https://reactnative.dev/docs/shadow-props)
 
-Use `elevation` style props for Android.
+These props are for iOS. See [`boxShadow`](#boxshadow) for shadows on both
+platforms, or [`elevation`](#elevation) on Android.
 
 #### `shadowColor`
 
@@ -714,6 +730,7 @@ Keep in mind that order or transformation matters.
 - `translateY(~translateY=size)`
 - `skewX(~skewX=angle)`
 - `skewY(~skewY=angle)`
+- `matrix(~matrix=array<float>)`
 
 ##### Transform Examples
 
@@ -735,38 +752,32 @@ s({
 ###### Transform with an animated value
 
 ```rescript
+open ReactNative
 open Style
 
-s({
+let scrollY = Animated.Value.create(0.)
+
+let rotation = scrollY->Animated.Value.interpolate({
+  inputRange: [0., 200.],
+  outputRange: ["-10deg", "-14deg"]->Animated.Interpolation.fromStringArray,
+  extrapolate: #clamp,
+})
+
+let zoom = scrollY->Animated.Value.interpolate({
+  inputRange: [0., 200.],
+  outputRange: [0.8, 0.75]->Animated.Interpolation.fromFloatArray,
+})
+
+let style = s({
   transform: [
-    rotateY(
-      ~rotateY={
-        open Animated.Interpolation
-        scrollYAnimatedValue->interpolate(
-          config(
-            ~inputRange=[0., 200.],
-            ~outputRange=["-10deg", "-14deg"]->fromStringArray,
-            ~extrapolateLeft=#clamp,
-            ~extrapolate=#identity,
-            ~extrapolateRight=#extend,
-          ),
-        )
-      }->Animated.StyleProp.angle,
-    ),
-    scale(
-      ~scale={
-        open Animated.Interpolation
-        scrollYAnimatedValue->interpolate(
-          config(
-            ~inputRange=[0., 200.],
-            ~outputRange=[0.8, 0.75]->fromFloatArray,
-          ),
-        )
-      }->Animated.StyleProp.float,
-    ),
+    rotateY(~rotateY=rotation->Animated.StyleProp.angle),
+    scale(~scale=zoom->Animated.StyleProp.float),
   ],
 })
 ```
+
+`Animated.StyleProp.angle` only accepts an interpolation made with
+`fromStringArray`.
 
 If you need something unsupported by this binding, you can use
 `unsafeTransform`.
@@ -796,6 +807,58 @@ Accepts a `Color.t` (`string`).
 
 - [Web reference](https://developer.mozilla.org/en-US/docs/Web/CSS/background-color)
 
+#### `backgroundImage`
+
+Accepts a CSS string, or a list of typed gradients.
+
+```rescript
+open Style
+
+let css = s({backgroundImage: String("linear-gradient(45deg, red, blue)")})
+
+let linear = s({
+  backgroundImage: Gradients([
+    LinearGradient({
+      direction: Angle(45.->deg),
+      colorStops: [{color: "red"}, {color: "blue", positions: [80.->pct]}],
+    }),
+  ]),
+})
+
+let radial = s({
+  backgroundImage: Gradients([
+    RadialGradient({
+      shape: #circle,
+      size: FarthestCorner,
+      position: RadialGradientPosition.topLeft(~top=50.->pct, ~left=50.->pct),
+      colorStops: [{color: "white"}, {color: "black"}],
+    }),
+  ]),
+})
+```
+
+`direction` is optional, and can also be `ToTop`, `ToBottomRight`, etc.
+
+- [Web reference](https://developer.mozilla.org/en-US/docs/Web/CSS/background-image)
+
+#### `backgroundPosition`, `backgroundRepeat` & `backgroundSize`
+
+Accept a CSS string, or one value per background image.
+
+```rescript
+open Style
+
+let css = s({backgroundSize: String("20px 20px")})
+
+let typed = s({
+  backgroundSize: Sizes([{x: 20.->dp, y: 20.->dp}]),
+  backgroundPosition: Positions([BackgroundPosition.topLeft(~top=0.->dp, ~left=10.->pct)]),
+  backgroundRepeat: Repeats([{x: #repeat, y: #"no-repeat"}]),
+})
+```
+
+- [Web reference](https://developer.mozilla.org/en-US/docs/Web/CSS/background-size)
+
 #### `borderBottomColor`
 
 Accepts a `Color.t` (`string`).
@@ -804,7 +867,7 @@ Accepts a `Color.t` (`string`).
 
 #### `borderBottomEndRadius`
 
-Accepts a `float`.
+Accepts a `size`.
 
 When direction is `ltr`, `borderBottomEndRadius` is equivalent to
 `borderBottomRightRadius`. When direction is `rtl`, `borderBottomEndRadius` is
@@ -812,19 +875,19 @@ equivalent to `borderBottomLeftRadius`.
 
 #### `borderBottomLeftRadius`
 
-Accepts a `float`.
+Accepts a `size`.
 
 - [Web reference](https://developer.mozilla.org/en-US/docs/Web/CSS/border-bottom-left-radius)
 
 #### `borderBottomRightRadius`
 
-Accepts a `float`.
+Accepts a `size`.
 
 - [Web reference](https://developer.mozilla.org/en-US/docs/Web/CSS/border-bottom-right-radius)
 
 #### `borderBottomStartRadius`
 
-Accepts a `float`.
+Accepts a `size`.
 
 When direction is `ltr`, `borderBottomStartRadius` is equivalent to
 `borderBottomLeftRadius`. When direction is `rtl`, `borderBottomStartRadius` is
@@ -870,9 +933,16 @@ Accepts a `float`.
 
 #### `borderRadius`
 
-Accepts a `float`.
+Accepts a `size`.
 
-Rounds the corners of an element's outer border edge.
+Rounds the corners of an element's outer border edge, in `dp` or in `pct`:
+
+```rescript
+open Style
+
+let card = s({borderRadius: 8.->dp})
+let avatar = s({width: 40.->dp, height: 40.->dp, borderRadius: 50.->pct})
+```
 
 - [Web reference](https://developer.mozilla.org/en-US/docs/Web/CSS/border-radius)
 
@@ -920,7 +990,7 @@ Accepts a `Color.t` (`string`).
 
 #### `borderTopEndRadius`
 
-Accepts a `float`.
+Accepts a `size`.
 
 When direction is `ltr`, `borderTopEndRadius` is equivalent to
 `borderTopRightRadius`. When direction is `rtl`, `borderTopEndRadius` is
@@ -928,19 +998,19 @@ equivalent to `borderTopLeftRadius`.
 
 #### `borderTopLeftRadius`
 
-Accepts a `float`.
+Accepts a `size`.
 
 - [Web reference](https://developer.mozilla.org/en-US/docs/Web/CSS/border-top-left-radius)
 
 #### `borderTopRightRadius`
 
-Accepts a `float`.
+Accepts a `size`.
 
 - [Web reference](https://developer.mozilla.org/en-US/docs/Web/CSS/border-top-right-radius)
 
 #### `borderTopStartRadius`
 
-Accepts a `float`.
+Accepts a `size`.
 
 When direction is `ltr`, `borderTopStartRadius` is equivalent to
 `borderTopLeftRadius`. When direction is `rtl`, `borderTopStartRadius` is
@@ -958,6 +1028,33 @@ Accepts a `float`.
 
 - [Web reference](https://developer.mozilla.org/en-US/docs/Web/CSS/border-width)
 
+#### `boxShadow`
+
+Accepts a CSS string, or a list of shadows.
+
+```rescript
+open Style
+
+let css = s({boxShadow: String("0 4px 8px rgba(0, 0, 0, 0.3)")})
+
+let typed = s({
+  boxShadow: Shadows([{offsetX: 0., offsetY: 4., blurRadius: 8., color: "rgba(0, 0, 0, 0.3)"}]),
+})
+```
+
+- [Web reference](https://developer.mozilla.org/en-US/docs/Web/CSS/box-shadow)
+
+#### `cursor`
+
+Accepts one of the following values:
+
+- `` #auto `` (default)
+- `` #pointer ``
+
+Only for
+
+- iOS 17+
+
 #### `elevation`
 
 Accepts a `float`.
@@ -971,13 +1068,38 @@ Only for
 
 - Android
 
-Use `shadow*` style props for iOS.
+Use `shadow*` style props for iOS, or [`boxShadow`](#boxshadow) on both platforms.
+
+#### `filter`
+
+Accepts a CSS string, or a list of filter functions.
+
+```rescript
+open Style
+
+let css = s({filter: String("blur(4px) grayscale(50%)")})
+
+let typed = s({filter: Filters([blur(~blur=4.), grayscale(~grayscale=0.5)])})
+```
+
+- [Web reference](https://developer.mozilla.org/en-US/docs/Web/CSS/filter)
 
 #### `opacity`
 
 Accepts a `float`.
 
 - [Web reference](https://developer.mozilla.org/en-US/docs/Web/CSS/opacity)
+
+#### `pointerEvents`
+
+Accepts one of the following values:
+
+- `` #auto `` (default)
+- `` #none ``
+- `` #"box-none" ``
+- `` #"box-only" ``
+
+- [Web reference](https://developer.mozilla.org/en-US/docs/Web/CSS/pointer-events)
 
 ### Text Style Props
 
@@ -1010,25 +1132,40 @@ Accepts one of the following values:
 
 #### `fontVariant`
 
-Accepts an array of `FontVariant.t`.
+Accepts an array of `fontVariant`, such as `` [#"small-caps", #"tabular-nums"] ``.
 
 - [Web reference](https://developer.mozilla.org/en-US/docs/Web/CSS/font-variant)
+
+#### `fontVariationSettings`
+
+For variable fonts. Accepts a CSS string, or the registered axes (`wght`, `wdth`,
+`ital`, `slnt` and `opsz`).
+
+```rescript
+open Style
+
+let css = s({fontVariationSettings: String("'wght' 600")})
+
+let typed = s({fontVariationSettings: Axes({wght: 600., wdth: 80.})})
+```
+
+- [Web reference](https://developer.mozilla.org/en-US/docs/Web/CSS/font-variation-settings)
 
 #### `fontWeight`
 
 Accepts one of the following values:
 
-- `` `normal `` (default)
-- `` `bold ``
-- `` `_100 ``
-- `` `_200 ``
-- `` `_300 ``
-- `` `_400 ``
-- `` `_500 ``
-- `` `_600 ``
-- `` `_700 ``
-- `` `_800 ``
-- `` `_900 ``
+- `` #normal `` (default)
+- `` #bold ``
+- `` #100 ``
+- `` #200 ``
+- `` #300 ``
+- `` #400 ``
+- `` #500 ``
+- `` #600 ``
+- `` #700 ``
+- `` #800 ``
+- `` #900 ``
 
 - [Web reference](https://developer.mozilla.org/en-US/docs/Web/CSS/font-weight)
 
@@ -1059,6 +1196,8 @@ Accepts one of the following values:
 - `` #right ``
 - `` #center ``
 - `` #justify ``
+- `` #start ``
+- `` #end ``
 
 - [Web reference](https://developer.mozilla.org/en-US/docs/Web/CSS/text-align)
 
@@ -1096,6 +1235,7 @@ Accepts one of the following values:
 - `` #double ``
 - `` #dotted ``
 - `` #dashed ``
+- `` #wavy ``
 
 - [Web reference](https://developer.mozilla.org/en-US/docs/Web/CSS/text-decoration-style)
 
@@ -1133,6 +1273,18 @@ Accepts one of the following values:
 - `` #capitalize ``
 
 - [Web reference](https://developer.mozilla.org/en-US/docs/Web/CSS/text-transform)
+
+#### `userSelect`
+
+Accepts one of the following values:
+
+- `` #auto ``
+- `` #text ``
+- `` #none ``
+- `` #contain ``
+- `` #all ``
+
+- [Web reference](https://developer.mozilla.org/en-US/docs/Web/CSS/user-select)
 
 #### `writingDirection`
 

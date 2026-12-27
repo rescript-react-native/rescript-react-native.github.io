@@ -11,19 +11,21 @@ running. You can use the detection logic to implement platform-specific code.
 Use this option when only small parts of a component are platform-specific.
 
 ```rescript
-if Platform.os === Platform.ios {
-  // your code
+if Platform.os === #ios {
+  Console.log("Running on iOS")
 }
 ```
 
 `Platform.os` can be
 
-- `Platform.ios` when running on iOS
-- `Platform.android` when running on Android.
-- `Platform.web` when running on the web (via
-  [`react-native-web`](https://github.com/necolas/react-native-web)).
+- `#ios` when running on iOS
+- `#android` when running on Android
+- `#web` when running on the web (via
+  [`react-native-web`](https://github.com/necolas/react-native-web))
+- `#macos` or `#windows` when running on these out-of-tree platforms
 
-If you need an unsupported platform, you can use `Platform.unsafe(string)`.
+⚠️ _Do not `switch` on `Platform.os`: it prevents Metro from removing the code of
+the other platforms. Use `if` or a ternary expression instead._
 
 For conditional style depending on the platform, you can do the following:
 
@@ -31,9 +33,30 @@ For conditional style depending on the platform, you can do the following:
 open Style
 
 let styles = StyleSheet.create({
-  "wrapper": s({width: (Platform.os == Platform.ios ? 100. : 200.)->pct}),
+  "wrapper": s({width: (Platform.os === #ios ? 100. : 200.)->pct}),
 })
 ```
+
+## `Platform.version`
+
+A string on iOS (e.g. `"18.0"`), the API level on Android (e.g. `35`).
+
+```rescript
+@unboxed
+type version = String(string) | Number(float)
+```
+
+```rescript
+let supportsWordBreak = switch Platform.version {
+| Number(apiLevel) => apiLevel >= 33.
+| String(_) => false
+}
+```
+
+## Other flags
+
+`Platform.isPad`, `Platform.isTV`, `Platform.isVision` and `Platform.isTesting`
+are booleans.
 
 ## `Platform.select`
 
@@ -46,13 +69,15 @@ open Style
 
 let styles = StyleSheet.create({
   "wrapper": s({
-    width: switch Platform.os {
-    | os if os == Platform.ios => 100.
-    | os if os == Platform.android => 200.
-    | os if os == Platform.web => 250.
-    | os if os == Platform.unsafe("windows") => 300.
-    | _ => 150.
-    }->pct,
+    width: (
+      if Platform.os === #ios {
+        100.
+      } else if Platform.os === #android {
+        200.
+      } else {
+        150.
+      }
+    )->pct,
   }),
 })
 ```

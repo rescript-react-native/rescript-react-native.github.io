@@ -16,21 +16,21 @@ manage those permissions.
 Examples of available permissions (see the binding for the full list):
 
 ```rescript
-Permission.camera
-Permission.recordAudio
-Permission.accessFineLocation
-Permission.postNotifications
-Permission.readMediaImages
-Permission.bluetoothConnect
+PermissionsAndroid.Permission.camera
+PermissionsAndroid.Permission.recordAudio
+PermissionsAndroid.Permission.accessFineLocation
+PermissionsAndroid.Permission.postNotifications
+PermissionsAndroid.Permission.readMediaImages
+PermissionsAndroid.Permission.bluetoothConnect
 // ...
 ```
 
 ### `Result.t`
 
 ```rescript
-Result.granted
-Result.denied
-Result.neverAskAgain
+PermissionsAndroid.Result.granted
+PermissionsAndroid.Result.denied
+PermissionsAndroid.Result.neverAskAgain
 ```
 
 ### `rationale`

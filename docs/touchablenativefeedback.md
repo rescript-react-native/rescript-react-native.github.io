@@ -10,7 +10,7 @@ Android-only ripple touchable.
 
 ```rescript
 <TouchableNativeFeedback onPress={_ => Console.log("press")}>
-  <View style={Style.s({padding: 12.->dp})}>
+  <View style={Style.s({padding: 12.->Style.dp})}>
     <Text> {"Tap"->React.string} </Text>
   </View>
 </TouchableNativeFeedback>
